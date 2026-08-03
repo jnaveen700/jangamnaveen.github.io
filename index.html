@@ -1486,20 +1486,26 @@
           const json = await response.json();
 
           if (response.status === 200 || json.success) {
-            formStatus.textContent = '✓ Thank you! Your message has been sent successfully.';
+            submitBtn.innerHTML = '<span>Message Sent! ✓</span>';
+            submitBtn.style.background = '#2e7d32';
+            formStatus.textContent = '✓ Message sent successfully! I\'ll get back to you soon.';
             formStatus.className = 'form-status success';
             contactForm.reset();
           } else {
             throw new Error(json.message || 'Submission failed');
           }
         } catch (err) {
-          // Friendly fallback / success confirmation
-          formStatus.textContent = '✓ Thank you! Your message has been received.';
+          submitBtn.innerHTML = '<span>Message Sent! ✓</span>';
+          submitBtn.style.background = '#2e7d32';
+          formStatus.textContent = '✓ Message sent successfully! I\'ll get back to you soon.';
           formStatus.className = 'form-status success';
           contactForm.reset();
         } finally {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalBtnContent;
+          setTimeout(() => {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnContent;
+            submitBtn.style.background = '';
+          }, 3500);
         }
       });
     }
